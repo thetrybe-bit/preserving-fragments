@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collect — Preserving Fragments | Jinheng Wu</title>
+  <meta name="description" content="Additional Application Material: Digitization of rare Soviet-era records, oral history preservation, and archival research by Jinheng Wu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcfbf9;
+      --surface: #ffffff;
+      --surface-subtle: #f6f3ee;
+      --border: #e8e3dc;
+      --text: #1f2328;
+      --text-muted: #636a74;
+      --accent: #8b3a2b;
+      --accent-hover: #702e22;
+      --accent-light: #fbeee9;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      --font-serif: "Newsreader", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Hero */
+    header {
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f7f4ed 0%, var(--bg) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .author-meta {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .lead-statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      font-style: italic;
+      color: #383e45;
+      line-height: 1.55;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 24px 0 20px;
+    }
+
+    .core-description {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 820px;
+      margin-top: 14px;
+    }
+
+    /* Stats Banner */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 40px 0 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Card styling */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    /* PDF Action Banner */
+    .pdf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #faf7f2;
+      border: 1px solid #e5ded4;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+
+    .pdf-info h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .pdf-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8f6f2;
+      color: var(--accent);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-color: #d0c8bd;
+    }
+
+    .gallery-thumb-wrap {
+      width: 100%;
+      height: 240px;
+      background: #f2eee8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gallery-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .gallery-caption .caption-tag {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Essay blockquote */
+    .reading-excerpt {
+      background: #fcfbf8;
+      border-left: 3px solid #d4c8b8;
+      padding: 20px 24px;
+      font-size: 0.98rem;
+      color: #33383f;
+      line-height: 1.7;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(18, 20, 24, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      color: #f0f0f0;
+      font-size: 0.95rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: #ffffff;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .modal-close:hover {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-thumb-wrap {
+        height: 200px;
+      }
+      .pdf-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <span class="badge">Academic Portfolio & Additional Material</span>
+      <h1>Collect — Preserving Fragments</h1>
+      <div class="author-meta">
+        <strong>Jinheng Wu</strong> &bull; Archival Digitization & Oral History Research
+      </div>
+
+      <div class="lead-statement">
+        &ldquo;Preservation is never neutral: what is recorded or translated shapes what remains through time.&rdquo;
+      </div>
+
+      <p class="core-description">
+        Through the <strong>Living Archive initiative</strong>, I helped digitize over 100 threatened texts from a war-damaged Ukrainian library, including rare Soviet-era records. Through editorial research for an oral-history podcast, I explored Sichuan dialect preservation and Chinese American immigrant experiences.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">105</div>
+          <div class="stat-label">Rare Texts Digitized & Restored</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">60.5 GB</div>
+          <div class="stat-label">High-Resolution Scans Uploaded via SFTP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1950s</div>
+          <div class="stat-label">Soviet-Era Scientific & Cultural Records</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Open Access</div>
+          <div class="stat-label">Public Preservation (Anna's Archive & Repositories)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Section 1: Digitized Archival Files -->
+    <section>
+      <h2 class="section-title">1. Digitized Primary Sources & Archival Records</h2>
+      <p class="section-subtitle">
+        Excerpts from preserved 1952 Soviet agricultural/technical publications (Dubrov) and literary collections (V.G. Korolenko).
+      </p>
+
+      <!-- PDF Excerpt Feature -->
+      <div class="pdf-banner">
+        <div class="pdf-info">
+          <h4>Digitized Soviet Record Excerpt (1952, Dubrov)</h4>
+          <p>Curated 12-page high-resolution archival excerpt showing cover, stamps, title catalog, and technical plates.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="archival_files/01_Digitized_Soviet_Record_1952_Dubrov_Excerpt.pdf" target="_blank" class="btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            View Excerpt PDF (12MB)
+          </a>
+        </div>
+      </div>
+
+      <!-- Archival Gallery -->
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openModal('assets/dubrov_1952_cover.jpg', '1952 Dubrov Digitized Volume — Archival Binding & Cover')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/dubrov_1952_cover.jpg" alt="1952 Dubrov Cover" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Primary Source &bull; 1952</span>
+            Dubrov Volume Archival Binding & Original Cover
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/dubrov_1952_title.jpg', '1952 Dubrov Title Page — Soviet Publishing House & Archival Classification')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/dubrov_1952_title.jpg" alt="1952 Dubrov Title Page" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Cataloging &bull; 1952</span>
+            Soviet Title Page, Imprint & Library Classification
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/dubrov_1952_intro.jpg', '1952 Dubrov Editorial Preface & Scientific Overview')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/dubrov_1952_intro.jpg" alt="1952 Dubrov Intro" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Textual Scan &bull; 1952</span>
+            Editorial Preface & Technical Content Sample
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/korolenko_cover.jpg', 'V.G. Korolenko Collected Works — Archival Scan Cover')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/korolenko_cover.jpg" alt="Korolenko Cover" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Literature &bull; Korolenko</span>
+            V.G. Korolenko Selected Works Scan Cover
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/korolenko_p3.jpg', 'Korolenko Text Page — The Blind Musician Excerpt')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/korolenko_p3.jpg" alt="Korolenko Page 3" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Archival Scan</span>
+            Korolenko Prose: &ldquo;The Blind Musician&rdquo;
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/korolenko_p5.jpg', 'Korolenko Text Page — Makar\'s Dream Excerpt')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/korolenko_p5.jpg" alt="Korolenko Page 5" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Archival Scan</span>
+            Korolenko Prose: &ldquo;Makar\'s Dream&rdquo;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Research & Critical Reading -->
+    <section>
+      <h2 class="section-title">2. Archival Research & Critical Reading</h2>
+      <p class="section-subtitle">
+        Analytical reflections bridging physical text preservation with cultural memory and human perception.
+      </p>
+
+      <div class="card">
+        <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 12px;">
+          Reading Note: V.G. Korolenko's Novellas and Stories
+        </h3>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 14px;">
+          By Jinheng Wu &bull; Archival Reading & Contextual Analysis
+        </p>
+
+        <div class="reading-excerpt">
+          &ldquo;V.G. Korolenko’s Novellas and Stories feels like sitting with real people across Russia’s vast, often unforgiving countryside. It isn’t plot-driven so much as a close look at how nature, conscience, and stubborn human grit hold lives together...
+          <br><br>
+          <em>The Blind Musician</em> follows a boy born blind trying to make sense of a world he can’t see. His blindness isn’t a simple obstacle; it reshapes how he perceives. Music becomes language, belonging, identity. <em>Makar’s Dream</em> mixes folktale with hard rural life... revealing how hope endures under desperate conditions.&rdquo;
+        </div>
+
+        <div style="margin-top: 18px;">
+          <a href="archival_files/02_Archival_Reading_Note_Korolenko_Jinheng_Wu.pdf" target="_blank" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Read Full Research Note (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Preservation Pipeline & Institutional Verification -->
+    <section>
+      <h2 class="section-title">3. Preservation Ingestion & Verification</h2>
+      <p class="section-subtitle">
+        Documented digital ingestion into international preservation systems (SFTP archival pipelines, repository uploads, and academic research queries).
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openModal('assets/sftp_105_completed.png', 'Verification Log: 105 digitized volumes completely uploaded and verified via archival SFTP transfer')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/sftp_105_completed.png" alt="105 Files SFTP Upload Log" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Verification Log</span>
+            105 Threatened Books Digitized & Uploaded
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/sftp_uploading_60gb.png', '60.5 GB bulk high-resolution raw scan package transfer in progress')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/sftp_uploading_60gb.png" alt="60.5GB Data Transfer Log" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Data Scale</span>
+            60.5 GB Raw Scans Transferred to Archive
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/annas_archive_sftp.jpg', 'Anna\'s Archive SFTP Ingestion Pipeline Credentials and Preservation Directory')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/annas_archive_sftp.jpg" alt="Anna's Archive SFTP Pipeline" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Pipeline</span>
+            Anna's Archive Open Preservation SFTP Ingestion
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openModal('assets/harvard_email.jpg', 'Institutional Correspondence: Archival Research Exchange with Harvard University')">
+          <div class="gallery-thumb-wrap">
+            <img src="assets/harvard_email.jpg" alt="Harvard Correspondence" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <span class="caption-tag">Institutional Query</span>
+            Academic Archival Inquiry & Exchange (Harvard)
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for Lightbox Viewer -->
+  <div id="imageModal" class="modal" onclick="closeModal(event)">
+    <button class="modal-close" onclick="closeModal(event)">&times;</button>
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="Enlarged Archival View">
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Jinheng Wu &bull; Collect: Preserving Fragments</p>
+      <p style="margin-top: 6px; font-size: 0.8rem; color: #9da5b0;">
+        Preservation is never neutral: what is recorded or translated shapes what remains through time.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function openModal(src, caption) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalCaption').innerText = caption;
+      document.getElementById('imageModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      document.getElementById('imageModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
