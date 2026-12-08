@@ -8,7 +8,7 @@
 **Interactive Portfolio:** **[https://thetrybe-bit.github.io/preserving-fragments/](https://thetrybe-bit.github.io/preserving-fragments/)**
 
 > *"Preservation is never neutral: what is recorded or translated shapes what remains through time."*
-> — Jinheng Wu
+> — thetrybe
 
 Through the **Living Archive** initiative, this project documents the digitization of over 100 threatened texts from a war-damaged Ukrainian library—including rare 1950s Soviet-era scientific and cultural records—alongside editorial research for an oral-history podcast on Sichuan dialect preservation and Chinese American immigrant experiences.
 
@@ -36,7 +36,7 @@ Through the **Living Archive** initiative, this project documents the digitizati
 ## Included Archival PDFs
 
 - [`archival_files/01_Digitized_Soviet_Record_1952_Dubrov_Excerpt.pdf`](archival_files/01_Digitized_Soviet_Record_1952_Dubrov_Excerpt.pdf) — Curated 12-page high-resolution excerpt of the 1952 Dubrov Soviet volume (cover, library stamps, title catalog, and technical plates).
-- [`archival_files/02_Archival_Reading_Note_Korolenko_Jinheng_Wu.pdf`](archival_files/02_Archival_Reading_Note_Korolenko_Jinheng_Wu.pdf) — Archival reading and research note on V.G. Korolenko (*The Blind Musician*, *Makar's Dream*).
+- [Archival Reading Note — V.G. Korolenko (PDF)](archival_files/02_Archival_Reading_Note_Korolenko_Jinheng_Wu.pdf) — Archival reading and research note on V.G. Korolenko (*The Blind Musician*, *Makar's Dream*).
 
 ---
 
@@ -51,4 +51,4 @@ preserving-fragments/
 
 ---
 
-**Author:** Jinheng Wu · [GitHub Profile](https://github.com/thetrybe-bit)
+**Author:** [thetrybe](https://github.com/thetrybe-bit)
